@@ -97,6 +97,17 @@ Weiter unten: **❓ Kernfragen**, die drei **🔬 Experimente**, der Absatz **�
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/angebot-ungleich-nachfrage-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+In den Lagern liegt weniger Ware, als die Kunden bestellt haben. Eine gewohnte Antwort: Jede Bestellung wird im selben Verhältnis gekürzt, und erst danach sucht man die billigsten Fahrten. Das heißt **Normalisieren**. Die andere Antwort heißt **Teilbedienung**: Die Bestellungen bleiben, wie sie sind, und eine **Strafe** für jede liegen gebliebene und jede fehlende Einheit sagt, was sich zu fahren lohnt. Dann kann es sein, dass manche Kunden alles bekommen und andere nur einen Teil oder nichts. Die Teilbedienung kann Fahrtwege sparen, verlangt aber eine Zahl für die Strafe, die in keinen Daten steht. Die Demo vergleicht beides auf einer Straße mit erfundenen Lagern und Kunden.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/angebot-ungleich-nachfrage-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Teilbedienung", expanded=True):
     st.markdown(
         """
@@ -333,22 +344,34 @@ with st.expander("⚠️ Annahmen, Grenzen und bekannte Probleme"):
     )
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/angebot-ungleich-nachfrage-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
-**Lesehilfe.** *Gegeben:* Bestände $a \in \mathbb{R}^n_{\ge 0}$, Nachfragen $b \in \mathbb{R}^m_{\ge 0}$ mit $\sum a \ne \sum b$, Wege $c_{ij} \ge 0$ und eine Strafe $\rho \ge 0$. *Gesucht:* ein Plan $P \ge 0$ mit
+**Lesehilfe.** Gegeben sind Bestände $a$, Nachfragen $b$, Wege $c_{ij}$ und eine Strafe $\rho$; die Summen von $a$ und $b$ dürfen verschieden sein. Gesucht ist ein Plan $P$, der Bewegungskosten plus Strafe für nicht bewegten Bestand und nicht gelieferte Nachfrage so klein wie möglich macht. Beim Normalisieren wird stattdessen zuerst die Nachfrage auf die Summe des Bestands gekürzt.
+
+| Symbol | Bedeutung |
+|---|---|
+| $a$, $b$ | Bestände der Lager und Nachfragen der Kunden |
+| $c_{ij}$ | Weg vom Lager $i$ zum Kunden $j$ |
+| $P$, $P_{ij}$ | Plan, bewegte Menge vom Lager $i$ zum Kunden $j$ |
+| $R$ | Überhang: Summe der Nachfrage geteilt durch die Summe des Bestands |
+| $\rho$ | Strafe je nicht bewegte und je nicht gelieferte Einheit |
+| $s_i$, $t_j$ | nicht bewegter Bestand und nicht gelieferte Nachfrage |
+| $g(m)$ | kleinste Bewegungskosten für genau $m$ bewegte Einheiten |
+| $\rho_{\text{voll}}$ | kleinste Strafe, bei der der ganze kleinere Bestand bewegt wird |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/angebot-ungleich-nachfrage-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
+    st.markdown(
+        r"""
+**Aufgabe.** *Gegeben:* Bestände $a \in \mathbb{R}^n_{\ge 0}$, Nachfragen $b \in \mathbb{R}^m_{\ge 0}$ mit $\sum a \ne \sum b$, Wege $c_{ij} \ge 0$ und eine Strafe $\rho \ge 0$. *Gesucht:* ein Plan $P \ge 0$ mit
 $P\mathbf 1 \le a$ und $P^{\top}\mathbf 1 \le b$, der Bewegungskosten plus Strafe für den nicht bewegten Bestand und die nicht gelieferte Nachfrage minimiert. Der Überhang ist $R = \sum b / \sum a$.
 
 | Symbol | Bedeutung |
 |---|---|
 | $n$, $m$ | Zahl der Lager und der Kunden |
-| $a$, $b$ | Bestände und Nachfragen |
-| $c_{ij}$ | Weg vom Lager $i$ zum Kunden $j$ |
-| $P$ | Plan, $P_{ij}$ = bewegte Menge von Lager $i$ zu Kunde $j$ |
-| $R$ | Überhang $\sum b / \sum a$ |
-| $\rho$ | Strafe je nicht bewegte und je nicht gelieferte Einheit |
-| $s_i$, $t_j$ | nicht bewegter Bestand (vernichtet) und nicht gelieferte Nachfrage (erzeugt) |
-| $g(m)$ | kleinste Bewegungskosten für genau $m$ bewegte Einheiten |
-| $\rho_{\text{voll}}$ | kleinste Strafe, bei der der ganze (kleinere) Bestand bewegt wird |
 
 **Normalisieren.** Mit $\tilde b = b \cdot \sum a / \sum b$ ist die Summe gleich, und
 $$\min_{P \ge 0,\; P\mathbf 1 = a,\; P^{\top}\mathbf 1 = \tilde b} \langle C, P\rangle.$$
