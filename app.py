@@ -383,8 +383,8 @@ $\int |F - G|\,dx = 2$ oberhalb der Schnittstelle 2 ist $\tfrac14$.
 **Zählung.** Ein Durchlauf des Skalierungsverfahrens sind zwei Matrix-Vektor-Produkte ($Kv$ und $K^{\top}u$). Abbruch bei relativer Änderung von $u$ und $v$ unter $10^{-9}$ (float64).
 
 **Literatur** (nur so zitiert, wie gelesen): Rubner, Tomasi, Guibas (2000), *The Earth Mover's Distance as a metric for image retrieval*, Int. J. Computer Vision 40(2), 99–121 (Abschnitt 4: Teiltransport mit $\sum f_{ij} = \min(\sum w_p, \sum w_q)$,
-normiert durch den Gesamtfluss; Anhang A: nur bei gleichem Gesamtgewicht eine Metrik); Chizat, Peyré, Schmitzer, Vialard (2018), *Scaling algorithms for unbalanced optimal transport problems*, Math. Comp. 87, arXiv 1607.05816 (nur der Abstract gelesen)
-und *Unbalanced optimal transport: dynamic and Kantorovich formulations*, J. Funct. Anal. 274, arXiv 1508.05216 (Abstract und Einleitung gelesen); Nietert, Goldfeld, Cummings (2022), *Outlier-robust optimal transport: duality, structure, and statistical analysis*, AISTATS, arXiv 2111.01361 (nur der Abstract gelesen).
+normiert durch den Gesamtfluss; Anhang A: nur bei gleichem Gesamtgewicht eine Metrik); Chizat, Peyré, Schmitzer, Vialard (2018), *Scaling algorithms for unbalanced optimal transport problems*, Math. Comp. 87, arXiv 1607.05816 (Skalierungsverfahren, Algorithmus 1; bei KL-Strafen auf beiden Randsummen wie hier mit dem Exponenten $\tau/(\tau+\varepsilon)$)
+und *Unbalanced optimal transport: dynamic and Kantorovich formulations*, J. Funct. Anal. 274, arXiv 1508.05216 (Abstract und Einleitung gelesen); Nietert, Goldfeld, Cummings (2022), *Outlier-robust optimal transport: duality, structure, and statistical analysis*, AISTATS, arXiv 2111.01361 (gelesen: Einleitung; Wasserstein reagiert wegen der festen Randsummen empfindlich auf Ausreißer, ihre Variante lässt bis zu einem vorgegebenen Anteil der Masse weg).
 Das Hilfsknoten-Verfahren und das Verfahren der kürzesten erweiternden Wege sind Lehrbuchstoff des Operations Research.
         """
     )

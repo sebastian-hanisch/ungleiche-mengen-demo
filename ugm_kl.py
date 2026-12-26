@@ -5,7 +5,7 @@ Aufgabe: minimiere <C, P> + ε KL(P | 1) + τ KL(P1 | a) + τ KL(Pᵀ1 | b) übe
 K = exp(−C/ε); die Skalierungen kommen aus der Iteration
     u ← (a / (K v))^λ,   v ← (b / (Kᵀ u))^λ,   λ = τ / (τ + ε).
 Für τ → ∞ (λ → 1) ist das die gewöhnliche Sinkhorn-Iteration mit festen Randsummen, für τ → 0 bleiben u und v bei 1 und P = K.
-Quelle: Chizat, Peyré, Schmitzer, Vialard (2018), Scaling algorithms for unbalanced optimal transport problems (nur der Abstract gelesen); das Verfahren ist hier
+Quelle: Chizat, Peyré, Schmitzer, Vialard (2018), Scaling algorithms for unbalanced optimal transport problems, arXiv 1607.05816 (Algorithmus 1 mit KL-Strafen); das Verfahren ist hier
 selbst nachgebaut und nicht gegen eine Bibliothek geprüft; die Stationaritätsbedingung der Zielfunktion prüft ein Test.
 
 Zählung: ein Durchlauf sind zwei Matrix-Vektor-Produkte (K v und Kᵀ u). Abbruch: die größte relative Änderung von u und v unter TOL (float64)."""

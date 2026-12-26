@@ -15,9 +15,9 @@ Jede Regel ist eine eigene Funktion mit expliziten Ein- und Ausgaben:
   pruefe_loesung       unabhängiger Prüfer (Zulässigkeit, Zulässigkeit der Preise, komplementärer Schlupf), läuft auch in der App
 
 Die Eintrittsregel entscheidet bei Gleichstand, WELCHE optimale Ecke herauskommt (nicht, ob der Wert stimmt). Die Regel „erste“ mit „kleinster Index
-verlässt die Basis“ ist die Regel von Bland: sie kreist nach dem Lehrbuchsatz nicht. „letzte“ ist dieselbe Regel mit umgekehrter Reihenfolge der Zellen. „zufällige“ wechselt
-nach ZAEHLER_BLAND entarteten Schritten in Folge zur Regel von Bland, bis ein Schritt den Wert senkt; auch dann kreist das Verfahren nach dem Lehrbuchsatz nicht.
-„steilste“ (größte Abnahme der reduzierten Kosten, Dantzig) ist die vierte Regel für die schnellen Reihen der App; sie gehört nicht zu REGELN, den dreien der Auswahl.
+verlässt die Basis“ ist die Regel von Bland: sie kreist in exakter Arithmetik nicht (D. Davis, ORIE 6300, Vorlesung 14). „letzte“ ist dieselbe Regel mit umgekehrter Reihenfolge der Zellen. „zufällige“ wechselt
+nach ZAEHLER_BLAND entarteten Schritten in Folge zur Regel von Bland, bis ein Schritt den Wert senkt; auch dann kreist das Verfahren in exakter Arithmetik nicht.
+„steilste“ (kleinste reduzierte Kosten, Regel von Dantzig, nicht Steepest Edge) ist die vierte Regel für die schnellen Reihen der App; sie gehört nicht zu REGELN, den dreien der Auswahl.
 Der Zufall der Regel „zufällige“ kommt aus einem übergebenen Generator (SplitMix64, `ugm_rng.SplitMix64`), nie aus einem globalen Zustand.
 
 Grenzen: Summe a muss gleich Summe b sein (sonst ValueError; ungleiche Summen sind Aufgabe einer anderen Demo der Reihe). Mengen unter TOL_MENGE
@@ -28,7 +28,7 @@ from dataclasses import dataclass
 import numpy as np
 
 REGELN = ("erste", "letzte", "zufällige")   # die drei Regeln, die die App zur Wahl stellt
-ALLE_REGELN = REGELN + ("steilste",)         # „steilste“: größte Abnahme der reduzierten Kosten (Dantzig), schnell; die Reihen der App rechnen damit
+ALLE_REGELN = REGELN + ("steilste",)         # „steilste“: kleinste reduzierte Kosten (Dantzig), schnell; die Reihen der App rechnen damit
 TOL_MENGE = 1e-12          # Mengen darunter gelten als null (Nichtnullen zählen braucht eine Rauschgrenze)
 TOL_REL = 1e-11            # relative Toleranz der reduzierten Kosten, bezogen auf max(1, größter Betrag der Kosten)
 SUMMEN_TOL = 1e-9          # erlaubte relative Abweichung von Summe a und Summe b

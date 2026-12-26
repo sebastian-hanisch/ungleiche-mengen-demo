@@ -203,8 +203,7 @@ def test_keine_scheinpruefungen_in_den_tests():
 
 
 def test_readme_nennt_die_wichtigen_aussagen_mit_ihren_voraussetzungen():
-    assert "Abschnitt 2" not in README and "Abschnitt 2" not in (ROOT / "app.py").read_text(encoding="utf-8"), "Chizat u. a.: nur der Abstract gelesen"
     assert "hungarian-demo" not in README and "hungarian-demo" not in (ROOT / "app.py").read_text(encoding="utf-8"), "Aussage über die andere Demo nicht belegt"
-    for satz in ("Nietert, Goldfeld, Cummings (2022)", "arXiv 2111.01361: nur der Abstract", "Math. Comp. 87, arXiv 1607.05816: nur der Abstract", "Rubner, Tomasi, Guibas (2000)", "Hilfsknoten", "Strafe je vernichtete und je erzeugte Einheit", "scipy.stats.wasserstein_distance",
+    for satz in ("Nietert, Goldfeld, Cummings (2022)", "arXiv 2111.01361: Wasserstein reagiert wegen der festen Randsummen", "Math. Comp. 87, arXiv 1607.05816: Skalierungsverfahren", "Rubner, Tomasi, Guibas (2000)", "Hilfsknoten", "Strafe je vernichtete und je erzeugte Einheit", "scipy.stats.wasserstein_distance",
                  "Die Strafe ρ steht in keinen Daten", "nicht gegen eine Bibliothek geprüft", "Nicht mit echten Mausklicks im Browser durchgeklickt"):
         assert satz in README, satz
